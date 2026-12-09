@@ -27,7 +27,6 @@ import dev.patrickgold.florisboard.ime.clipboard.ClipboardSyncBehavior
 import dev.patrickgold.florisboard.ime.core.DisplayLanguageNamesIn
 import dev.patrickgold.florisboard.ime.core.Subtype
 import dev.patrickgold.florisboard.ime.extension.ExtensionComponentName
-import dev.patrickgold.florisboard.ime.extension.extCoreTheme
 import dev.patrickgold.florisboard.ime.keyboard.IncognitoMode
 import dev.patrickgold.florisboard.ime.keyboard.SpaceBarMode
 import dev.patrickgold.florisboard.ime.keyboard3.ImeActions
@@ -544,7 +543,7 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
         val accentColor = custom(
             key = "other__accent_color",
-            default = Color.Unspecified,
+            default = Color(0xFF0F766E),
             serializer = ColorPreferenceSerializer,
         )
         val settingsLanguage = string(
@@ -660,12 +659,12 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
         val dayThemeId = custom(
             key = "theme__day_theme_id",
-            default = extCoreTheme("floris_day"),
+            default = ExtensionComponentName("io.github.lukecamille8ctrl.kboard.themes", "kboard_light"),
             serializer = ExtensionComponentName.Serializer,
         )
         val nightThemeId = custom(
             key = "theme__night_theme_id",
-            default = extCoreTheme("floris_night"),
+            default = ExtensionComponentName("io.github.lukecamille8ctrl.kboard.themes", "kboard_midnight"),
             serializer = ExtensionComponentName.Serializer,
         )
         val accentColor = custom(
