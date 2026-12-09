@@ -58,3 +58,10 @@ New installations use these themes automatically: Light in day mode and Midnight
 Existing installations keep any theme preference they have already saved. You can switch either
 preset in **Settings → Theme → Day theme / Night theme**. The theme files are full Snygg
 stylesheets, so key colors, pressed states, popups, and smartbar surfaces stay coordinated.
+
+
+## Default typing layout
+
+Fresh installations show a dedicated number row above the QWERTY keys. This keeps digits
+available without switching layers. The setting remains optional: open **Settings → Keyboard**
+and turn off **Number row** to reclaim vertical space.
