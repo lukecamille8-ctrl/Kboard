@@ -44,3 +44,17 @@ For visual customization, start with bundled layout and theme assets. For behavi
 ## Provenance
 
 Kboard began as a GitHub fork of [florisboard/florisboard](https://github.com/florisboard/florisboard), based on upstream commit `5e84280e09eae7156f20bca74e5c7e84c5b34053`. The upstream Apache 2.0 license remains in [LICENSE](LICENSE).
+
+
+## Kboard theme presets
+
+Kboard ships two original keyboard themes in
+`app/src/main/assets/extensions/io.github.lukecamille8ctrl.kboard.themes/`:
+
+- **Kboard Light** — soft slate surfaces, teal action keys, and warm amber accents.
+- **Kboard Midnight** — deep navy surfaces with bright teal actions and amber highlights.
+
+New installations use these themes automatically: Light in day mode and Midnight in night mode.
+Existing installations keep any theme preference they have already saved. You can switch either
+preset in **Settings → Theme → Day theme / Night theme**. The theme files are full Snygg
+stylesheets, so key colors, pressed states, popups, and smartbar surfaces stay coordinated.
