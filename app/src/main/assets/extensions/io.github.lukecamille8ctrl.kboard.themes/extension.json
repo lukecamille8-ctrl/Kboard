@@ -1,0 +1,31 @@
+{
+  "$": "ime.extension.theme",
+  "meta": {
+    "id": "io.github.lukecamille8ctrl.kboard.themes",
+    "version": "1.0.0",
+    "title": "Kboard themes",
+    "description": "Original Kboard keyboard themes with coordinated light and dark palettes.",
+    "maintainers": [
+      "Kboard contributors"
+    ],
+    "license": "apache-2.0"
+  },
+  "themes": [
+    {
+      "id": "kboard_light",
+      "label": "Kboard Light",
+      "authors": [
+        "Kboard"
+      ],
+      "isNight": false
+    },
+    {
+      "id": "kboard_midnight",
+      "label": "Kboard Midnight",
+      "authors": [
+        "Kboard"
+      ],
+      "isNight": true
+    }
+  ]
+}
