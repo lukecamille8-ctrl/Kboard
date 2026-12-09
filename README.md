@@ -32,11 +32,11 @@ The debug build uses a distinct application ID (`io.github.lukecamille8ctrl.kboa
 | Keyboard and input-method behavior | `app/src/main/kotlin/dev/patrickgold/florisboard/ime/` |
 | Settings and onboarding UI | `app/src/main/kotlin/dev/patrickgold/florisboard/app/` |
 | Keyboard layouts and defaults | `app/src/main/assets/ime/keyboard/` |
-| Bundled themes | `app/src/main/assets/extensions/` |
+| Bundled themes | `app/src/main/assets/extensions/` (includes Kboard Light and Kboard Midnight) |
 | Android manifest and IME registration | `app/src/main/AndroidManifest.xml` |
 | Version and Android SDK levels | `gradle.properties` |
 
-See [CUSTOMIZATION.md](CUSTOMIZATION.md) for a practical starting guide.
+New installations start with the Kboard Light and Kboard Midnight keyboard themes. Change them under Settings → Theme. See [CUSTOMIZATION.md](CUSTOMIZATION.md) for a practical starting guide.
 
 ## Upstream source and license
 
