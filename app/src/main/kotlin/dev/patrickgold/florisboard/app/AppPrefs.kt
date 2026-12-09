@@ -426,7 +426,7 @@ abstract class FlorisPreferenceModel : PreferenceModel() {
         )
         val numberRow = boolean(
             key = "keyboard__number_row",
-            default = false,
+            default = true,
         )
         val spaceBarMode = enum(
             key = "keyboard__space_bar_display_mode",
