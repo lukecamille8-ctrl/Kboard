@@ -58,8 +58,10 @@ import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
+import dev.patrickgold.florisboard.ime.keyboard3.ImeActions
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.nlp.NlpInlineAutofill
+import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickAction
 import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickActionButton
 import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickActionsRow
 import dev.patrickgold.florisboard.ime.smartbar.quickaction.ToggleOverflowPanelAction
@@ -138,6 +140,12 @@ fun Smartbar() {
             }
         }
     }
+}
+
+@Composable
+private fun UndoRedoActions() {
+    QuickActionButton(QuickAction.InsertK3Descriptor(ImeActions.Undo))
+    QuickActionButton(QuickAction.InsertK3Descriptor(ImeActions.Redo))
 }
 
 @Composable
@@ -352,9 +360,15 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
                 if (!flipToggles) {
                     SharedActionsToggle()
                     CenterContent()
+                    if (!sharedActionsExpanded) {
+                        UndoRedoActions()
+                    }
                     StickyAction()
                 } else {
                     StickyAction()
+                    if (!sharedActionsExpanded) {
+                        UndoRedoActions()
+                    }
                     CenterContent()
                     SharedActionsToggle()
                 }
@@ -364,9 +378,15 @@ private fun SmartbarMainRow(modifier: Modifier = Modifier) {
                 if (!flipToggles) {
                     ExtendedActionsToggle()
                     CenterContent()
+                    if (!extendedActionsExpanded) {
+                        UndoRedoActions()
+                    }
                     StickyAction()
                 } else {
                     StickyAction()
+                    if (!extendedActionsExpanded) {
+                        UndoRedoActions()
+                    }
                     CenterContent()
                     ExtendedActionsToggle()
                 }

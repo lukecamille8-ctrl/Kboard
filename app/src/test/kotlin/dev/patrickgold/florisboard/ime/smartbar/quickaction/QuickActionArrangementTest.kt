@@ -16,12 +16,20 @@
 
 package dev.patrickgold.florisboard.ime.smartbar.quickaction
 
+import dev.patrickgold.florisboard.ime.keyboard3.ImeActions
 import dev.patrickgold.florisboard.ime.text.keyboard.TextKeyData
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.datatest.withData
 import io.kotest.matchers.shouldBe
 
 class QuickActionArrangementTest : FunSpec({
+    test("default quick actions prioritize undo and redo") {
+        QuickActionArrangement.Default.dynamicActions.take(2) shouldBe listOf(
+            QuickAction.InsertK3Descriptor(ImeActions.Undo),
+            QuickAction.InsertK3Descriptor(ImeActions.Redo),
+        )
+    }
+
     context("contains behavior") {
         withData(
             Triple(

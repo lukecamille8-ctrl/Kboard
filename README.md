@@ -46,7 +46,7 @@ New installations start with the Kboard Light and Kboard Midnight keyboard theme
 
 Keep upstream copyright headers and license notices in modified files and preserve required attribution when redistributing source or builds.
 
-The upstream `AI_POLICY.md` governs contributions proposed to the official FlorisBoard project. Do not submit AI-generated code or AI-authored contribution material upstream; keep fork-specific work clearly identified.
+The upstream [AI_POLICY.md](AI_POLICY.md) governs contributions proposed to the official FlorisBoard project. Do not submit AI-generated code or AI-authored contribution material upstream; keep fork-specific work clearly identified.
 
 ## Project status
 
