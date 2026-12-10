@@ -54,6 +54,8 @@ import dev.patrickgold.florisboard.app.settings.advanced.BackupScreen
 import dev.patrickgold.florisboard.app.settings.advanced.OtherScreen
 import dev.patrickgold.florisboard.app.settings.advanced.PhysicalKeyboardScreen
 import dev.patrickgold.florisboard.app.settings.advanced.RestoreScreen
+import dev.patrickgold.florisboard.app.settings.advanced.UndoRedoSettingsScreen
+import dev.patrickgold.florisboard.app.settings.auth.AuthScreen
 import dev.patrickgold.florisboard.app.settings.clipboard.ClipboardScreen
 import dev.patrickgold.florisboard.app.settings.dictionary.DictionaryScreen
 import dev.patrickgold.florisboard.app.settings.dictionary.UserDictionaryScreen
@@ -193,6 +195,14 @@ object Routes {
         data class Restore(val isSetup: Boolean = false)
 
         @Serializable
+        @Deeplink("settings/auth")
+        object Auth
+
+        @Serializable
+        @Deeplink("settings/undo-redo")
+        object UndoRedo
+
+        @Serializable
         @Deeplink("settings/about")
         object About
 
@@ -328,6 +338,8 @@ object Routes {
                 val payload = navBackStack.toRoute<Settings.Restore>()
                 RestoreScreen(payload.isSetup)
             }
+            composableWithDeepLink(Settings.Auth::class) { AuthScreen() }
+            composableWithDeepLink(Settings.UndoRedo::class) { UndoRedoSettingsScreen() }
 
             composableWithDeepLink(Settings.About::class) { AboutScreen() }
             composableWithDeepLink(Settings.ProjectLicense::class) { ProjectLicenseScreen() }

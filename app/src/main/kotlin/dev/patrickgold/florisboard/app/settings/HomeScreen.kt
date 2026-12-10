@@ -125,6 +125,24 @@ fun HomeScreen() {
             }
 
             SegmentedListColumn {
+                val count = 2
+                IosSettingsItem(
+                    shapes = ListItemDefaults.segmentedShapes(0, count),
+                    icon = Icons.Default.Language,
+                    iconColor = IosIconColors.Blue,
+                    title = "Account & Cloud Sync",
+                    onClick = { navController.navigate(Routes.Settings.Auth) },
+                )
+                IosSettingsItem(
+                    shapes = ListItemDefaults.segmentedShapes(1, count),
+                    icon = Icons.Outlined.Keyboard,
+                    iconColor = IosIconColors.Indigo,
+                    title = "Undo, Redo & Arrows",
+                    onClick = { navController.navigate(Routes.Settings.UndoRedo) },
+                )
+            }
+
+            SegmentedListColumn {
                 val count = 4
                 IosSettingsItem(
                     shapes = ListItemDefaults.segmentedShapes(0, count),

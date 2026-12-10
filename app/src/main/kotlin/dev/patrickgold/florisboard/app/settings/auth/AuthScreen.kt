@@ -60,7 +60,7 @@ fun AuthScreen() {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "OmniType Cloud & Sync",
+                text = "Sanskript Cloud & Sync",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 16.dp)

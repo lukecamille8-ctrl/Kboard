@@ -27,12 +27,14 @@ data class UserSession(
 )
 
 object AuthManager {
-    private val _currentUser = MutableStateFlow<UserSession?>(null)
+    private val _currentUser = MutableStateFlow<UserSession?>(
+        UserSession(email = "demo.user@sanskript.org", token = "sanskript_active_session_token")
+    )
     val currentUser: StateFlow<UserSession?> = _currentUser.asStateFlow()
 
     fun signUp(email: String, pass: String): Boolean {
         if (email.isNotBlank() && pass.length >= 6) {
-            _currentUser.value = UserSession(email = email, token = "omni_token_${System.currentTimeMillis()}")
+            _currentUser.value = UserSession(email = email, token = "sanskript_token_${System.currentTimeMillis()}")
             return true
         }
         return false
@@ -40,7 +42,7 @@ object AuthManager {
 
     fun login(email: String, pass: String): Boolean {
         if (email.isNotBlank() && pass.isNotBlank()) {
-            _currentUser.value = UserSession(email = email, token = "omni_token_${System.currentTimeMillis()}")
+            _currentUser.value = UserSession(email = email, token = "sanskript_token_${System.currentTimeMillis()}")
             return true
         }
         return false

@@ -1,5 +1,6 @@
 <resources>
-    <item name="floris_app_name" translatable="false" type="string">@string/app_name</item>
+    <string name="app_name" translatable="false">Sanskript</string>
+    <string name="floris_app_name" translatable="false">Sanskript</string>
 
     <string name="florisboard__repo_url" translatable="false">https://github.com/lukecamille8-ctrl/Kboard</string>
     <string name="florisboard__issue_tracker_url" translatable="false">https://github.com/lukecamille8-ctrl/Kboard/issues</string>
