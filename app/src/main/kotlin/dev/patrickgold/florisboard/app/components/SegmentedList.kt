@@ -47,7 +47,7 @@ fun SegmentedListTitle(
     Text(
         modifier = modifier
             .padding(top = SegmentedListColumnVerticalPadding),
-        text = title,
+        text = title.uppercase(),
         style = MaterialTheme.typography.titleSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

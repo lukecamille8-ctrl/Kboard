@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2021-2025 The FlorisBoard Contributors
+ * Copyright (C) 2021-2026 The OmniType & Kboard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,7 +24,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -32,13 +35,17 @@ import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard3.LocalImeController
 import dev.patrickgold.florisboard.ime.keyboard3.ui.ImeKeyboardBox
+import dev.patrickgold.florisboard.ime.omni.OmniDock
+import dev.patrickgold.florisboard.ime.omni.OmniResultWindow
 import dev.patrickgold.florisboard.ime.smartbar.IncognitoDisplayMode
 import dev.patrickgold.florisboard.ime.smartbar.InlineSuggestionsStyleCache
 import dev.patrickgold.florisboard.ime.smartbar.Smartbar
 import dev.patrickgold.florisboard.ime.smartbar.quickaction.QuickActionsOverflowPanel
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.jetpref.datastore.model.collectAsState
+import kotlinx.coroutines.launch
 import org.florisboard.lib.snygg.ui.SnyggIcon
+import org.k3lp.lib.text.asK3String
 
 @Composable
 fun TextInputLayout(
@@ -46,6 +53,7 @@ fun TextInputLayout(
 ) {
     val prefs by FlorisPreferenceStore
     val imeController = LocalImeController.current
+    val scope = rememberCoroutineScope()
 
     val imeState by imeController.activeState.collectAsState()
     val isActionsOverflowVisible by remember {
@@ -55,6 +63,8 @@ fun TextInputLayout(
         derivedStateOf { imeState.flags.isIncognitoMode }
     }
 
+    var isOmniWindowVisible by remember { mutableStateOf(false) }
+
     InlineSuggestionsStyleCache()
 
     Column(
@@ -63,6 +73,23 @@ fun TextInputLayout(
             .wrapContentHeight(),
     ) {
         Smartbar()
+        OmniDock(
+            onToolSelected = { toolName ->
+                isOmniWindowVisible = true
+            }
+        )
+        OmniResultWindow(
+            visible = isOmniWindowVisible,
+            onClose = { isOmniWindowVisible = false },
+            onInsertText = { text ->
+                scope.launch {
+                    imeController.updateState {
+                        emitText(text.asK3String())
+                    }
+                }
+                isOmniWindowVisible = false
+            }
+        )
         if (isActionsOverflowVisible) {
             QuickActionsOverflowPanel()
         } else {

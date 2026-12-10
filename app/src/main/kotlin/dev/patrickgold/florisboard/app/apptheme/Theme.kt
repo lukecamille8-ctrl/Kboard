@@ -34,6 +34,37 @@ import dev.patrickgold.jetpref.datastore.model.collectAsState
 import org.florisboard.lib.snygg.color.neutralDynamicColorScheme
 import org.florisboard.lib.snygg.color.systemAccentOrDefault
 
+/**
+ * Neutral surfaces modeled after the iOS system grouped palette. These intentionally
+ * replace the generated Material neutrals while the accent-derived primary/secondary
+ * colors keep following the user's chosen accent color.
+ */
+private object IosPalette {
+    val LightGroupedBackground = Color(0xFFF2F2F7)
+    val LightSurface = Color(0xFFFFFFFF)
+    val LightSecondaryGroupedBackground = Color(0xFFF9F9FB)
+    val LightTertiaryGroupedBackground = Color(0xFFECECF0)
+    val LightQuaternaryGroupedBackground = Color(0xFFE5E5EA)
+    val LightLabel = Color(0xFF000000)
+    val LightSecondaryLabel = Color(0xFF6C6C70)
+    val LightSeparator = Color(0xFFC7C7CC)
+    val LightSeparatorVariant = Color(0xFFE5E5EA)
+
+    val DarkGroupedBackground = Color(0xFF000000)
+    val DarkSurface = Color(0xFF1C1C1E)
+    val DarkSecondaryGroupedBackground = Color(0xFF141416)
+    val DarkTertiaryGroupedBackground = Color(0xFF242426)
+    val DarkQuaternaryGroupedBackground = Color(0xFF2C2C2E)
+    val DarkLabel = Color(0xFFFFFFFF)
+    val DarkSecondaryLabel = Color(0xFFAEAEB2)
+    val DarkSeparator = Color(0xFF3A3A3C)
+    val DarkSeparatorVariant = Color(0xFF2C2C2E)
+
+    val AmoledSurface = Color(0xFF0A0A0A)
+    val AmoledSecondaryGroupedBackground = Color(0xFF111111)
+    val AmoledTertiaryGroupedBackground = Color(0xFF1A1A1A)
+}
+
 @Composable
 fun getColorScheme(
     theme: AppTheme,
@@ -44,26 +75,61 @@ fun getColorScheme(
     val isDark = theme.isDark || theme.isAuto && isSystemInDarkTheme()
     val isAmoled = theme.isAmoled && isDark
 
-    return neutralDynamicColorScheme(
+    val baseScheme = neutralDynamicColorScheme(
         primary = seedColor,
         isDark = isDark,
-        isAmoled = theme.isAmoled,
+        isAmoled = isAmoled,
         style = PaletteStyle.TonalSpot,
         specVersion = ColorSpec.SpecVersion.SPEC_2025,
-        modifyColorScheme = { scheme ->
-            scheme.copy(
-                surfaceContainer = when {
-                    isAmoled -> Color.Black
-                    else -> scheme.surfaceContainer
-                },
-                surface = when {
-                    isAmoled -> scheme.surfaceContainer
-                    isDark -> scheme.surfaceContainerHighest
-                    else -> scheme.surface
-                },
-            )
-        }
     )
+
+    if (isDark) {
+        val surface = if (isAmoled) IosPalette.AmoledSurface else IosPalette.DarkSurface
+        val surfaceLow = if (isAmoled) IosPalette.AmoledSecondaryGroupedBackground else IosPalette.DarkSecondaryGroupedBackground
+        val surfaceHigh = if (isAmoled) IosPalette.AmoledTertiaryGroupedBackground else IosPalette.DarkTertiaryGroupedBackground
+        val surfaceHighest = if (isAmoled) IosPalette.AmoledTertiaryGroupedBackground else IosPalette.DarkQuaternaryGroupedBackground
+        return baseScheme.copy(
+            background = IosPalette.DarkGroupedBackground,
+            onBackground = IosPalette.DarkLabel,
+            surface = surface,
+            onSurface = IosPalette.DarkLabel,
+            surfaceVariant = IosPalette.DarkQuaternaryGroupedBackground,
+            onSurfaceVariant = IosPalette.DarkSecondaryLabel,
+            surfaceDim = IosPalette.DarkGroupedBackground,
+            surfaceBright = surfaceHighest,
+            surfaceContainerLowest = IosPalette.DarkGroupedBackground,
+            surfaceContainerLow = surfaceLow,
+            surfaceContainer = IosPalette.DarkGroupedBackground,
+            surfaceContainerHigh = surfaceHigh,
+            surfaceContainerHighest = surfaceHighest,
+            outline = IosPalette.DarkSeparator,
+            outlineVariant = IosPalette.DarkSeparatorVariant,
+            inverseSurface = Color(0xFFF2F2F7),
+            inverseOnSurface = Color(0xFF1C1C1E),
+            inversePrimary = Color(0xFF007AFF),
+        )
+    } else {
+        return baseScheme.copy(
+            background = IosPalette.LightGroupedBackground,
+            onBackground = IosPalette.LightLabel,
+            surface = IosPalette.LightSurface,
+            onSurface = IosPalette.LightLabel,
+            surfaceVariant = IosPalette.LightQuaternaryGroupedBackground,
+            onSurfaceVariant = IosPalette.LightSecondaryLabel,
+            surfaceDim = IosPalette.LightQuaternaryGroupedBackground,
+            surfaceBright = IosPalette.LightSurface,
+            surfaceContainerLowest = IosPalette.LightSurface,
+            surfaceContainerLow = IosPalette.LightSecondaryGroupedBackground,
+            surfaceContainer = IosPalette.LightGroupedBackground,
+            surfaceContainerHigh = IosPalette.LightTertiaryGroupedBackground,
+            surfaceContainerHighest = IosPalette.LightQuaternaryGroupedBackground,
+            outline = IosPalette.LightSeparator,
+            outlineVariant = IosPalette.LightSeparatorVariant,
+            inverseSurface = Color(0xFF1C1C1E),
+            inverseOnSurface = Color(0xFFF2F2F7),
+            inversePrimary = Color(0xFF0A84FF),
+        )
+    }
 }
 
 @Composable
@@ -85,6 +151,7 @@ fun FlorisAppTheme(
     MaterialTheme(
         colorScheme = colorScheme,
         typography = Typography,
+        shapes = Shapes,
         content = content,
     )
 }

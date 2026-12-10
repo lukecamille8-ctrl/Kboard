@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2022-2025 The FlorisBoard Contributors
+ * Copyright (C) 2022-2026 The FlorisBoard Contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,6 +23,7 @@ import dev.patrickgold.florisboard.ime.nlp.SpellingProvider
 import dev.patrickgold.florisboard.ime.nlp.SpellingResult
 import dev.patrickgold.florisboard.ime.nlp.SuggestionCandidate
 import dev.patrickgold.florisboard.ime.nlp.SuggestionProvider
+import dev.patrickgold.florisboard.ime.nlp.WordSuggestionCandidate
 import dev.patrickgold.florisboard.lib.devtools.flogDebug
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -45,6 +46,12 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
     private val wordData = guardedByLock { mutableMapOf<String, Int>() }
     private val wordDataSerializer = MapSerializer(String.serializer(), Int.serializer())
 
+    /**
+     * Frequency-sorted snapshot of [wordData], rebuilt lazily once the dictionary is loaded.
+     * Guarded by [wordData]'s lock.
+     */
+    private var sortedWordsCache: List<Pair<String, Int>>? = null
+
     override val providerId = ProviderId
 
     override suspend fun create() {
@@ -56,18 +63,6 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         // Is kept in sync with the active keyboard subtype of the user, however a new preload does not necessary mean
         // the previous language is not needed anymore (e.g. if the user constantly switches between two subtypes)
 
-        // To read a file from the APK assets the following methods can be used:
-        // appContext.assets.open()
-        // appContext.assets.reader()
-        // appContext.assets.bufferedReader()
-        // appContext.assets.readText()
-        // To copy an APK file/dir to the file system cache (appContext.cacheDir), the following methods are available:
-        // appContext.assets.copy()
-        // appContext.assets.copyRecursively()
-
-        // The subtype we get here contains a lot of data, however we are only interested in subtype.primaryLocale and
-        // subtype.secondaryLocales.
-
         wordData.withLock { wordData ->
             if (wordData.isEmpty()) {
                 // Here we use readText() because the test dictionary is a json dictionary
@@ -75,6 +70,7 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
                 val jsonData = Json.decodeFromString(wordDataSerializer, rawData)
                 wordData.putAll(jsonData)
             }
+            sortedWordsCache = wordData.buildSortedWordsCache()
         }
     }
 
@@ -86,16 +82,34 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         maxSuggestionCount: Int,
         allowPossiblyOffensive: Boolean,
         isPrivateSession: Boolean,
-    ): SpellingResult {
-        return when (word.lowercase()) {
-            // Use typo for typing errors
-            "typo" -> SpellingResult.typo(arrayOf("typo1", "typo2", "typo3"))
-            // Use grammar error if the algorithm can detect this. On Android 11 and lower grammar errors are visually
-            // marked as typos due to a lack of support
-            "gerror" -> SpellingResult.grammarError(arrayOf("grammar1", "grammar2", "grammar3"))
-            // Use valid word for valid input
-            else -> SpellingResult.validWord()
+    ): SpellingResult = withContext(Dispatchers.Default) {
+        if (!subtype.supportsLatinDictionary()) {
+            return@withContext SpellingResult.unspecified()
         }
+        val normalized = LatinWordEngine.normalize(word)
+        if (normalized.length < 2 || !LatinWordEngine.isWordLike(normalized)) {
+            return@withContext SpellingResult.validWord()
+        }
+        val isKnownWord = wordData.withLock { it.containsKey(normalized) }
+        if (isKnownWord) {
+            return@withContext SpellingResult.validWord()
+        }
+        if (normalized.length < 3) {
+            // Avoid underlining short fragments, they are almost always intentional.
+            return@withContext SpellingResult.validWord()
+        }
+        val corrections = LatinWordEngine.corrections(
+            inputRaw = word,
+            words = sortedWords(),
+            maxCount = maxSuggestionCount,
+        )
+        val suggestions = corrections
+            .map { LatinWordEngine.applyCase(word, it.word) }
+            .toTypedArray()
+        SpellingResult.typo(
+            suggestions = suggestions,
+            isHighConfidenceResult = corrections.firstOrNull()?.distance == 1,
+        )
     }
 
     override suspend fun suggest(
@@ -104,22 +118,39 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
         maxCandidateCount: Int,
         allowPossiblyOffensive: Boolean,
         isPrivateSession: Boolean,
-    ): List<SuggestionCandidate> {
-        return emptyList()
-        /*val word = content.composingText.ifBlank { "next" }
-        val suggestions = buildList {
-            for (n in 0 until maxCandidateCount) {
-                add(WordSuggestionCandidate(
-                    text = "$word$n",
-                    secondaryText = if (n % 2 == 1) "secondary" else null,
-                    confidence = 0.5,
-                    isEligibleForAutoCommit = false,//n == 0 && word.startsWith("auto"),
-                    // We set ourselves as the source provider so we can get notify events for our candidate
-                    sourceProvider = this@LatinLanguageProvider,
-                ))
-            }
+    ): List<SuggestionCandidate> = withContext(Dispatchers.Default) {
+        if (!subtype.supportsLatinDictionary()) {
+            return@withContext emptyList()
         }
-        return suggestions*/
+        val rawInput = content.compositionText ?: return@withContext emptyList()
+        val normalized = LatinWordEngine.normalize(rawInput)
+        if (normalized.length !in 1..32 || !LatinWordEngine.isWordLike(normalized)) {
+            return@withContext emptyList()
+        }
+        val words = sortedWords()
+        if (words.isEmpty()) {
+            return@withContext emptyList()
+        }
+        val isKnownWord = wordData.withLock { it.containsKey(normalized) }
+        val candidates = LatinWordEngine.suggest(
+            inputRaw = rawInput,
+            words = words,
+            isKnownWord = isKnownWord,
+            maxCount = maxCandidateCount,
+        )
+        if (candidates.isEmpty()) {
+            return@withContext emptyList()
+        }
+        val autoCorrection = !isKnownWord &&
+            LatinWordEngine.isHighConfidenceAutoCorrection(rawInput, candidates.first())
+        candidates.mapIndexed { index, candidate ->
+            WordSuggestionCandidate(
+                text = LatinWordEngine.applyCase(rawInput, candidate.word),
+                confidence = (0.95 - index * 0.07).coerceAtLeast(0.30),
+                isEligibleForAutoCommit = autoCorrection && index == 0,
+                sourceProvider = this@LatinLanguageProvider,
+            )
+        }
     }
 
     override suspend fun notifySuggestionAccepted(subtype: Subtype, candidate: SuggestionCandidate) {
@@ -137,15 +168,41 @@ class LatinLanguageProvider(context: Context) : SpellingProvider, SuggestionProv
     }
 
     override suspend fun getListOfWords(subtype: Subtype): List<String> {
-        return wordData.withLock { it.keys.toList() }
+        return sortedWords().map { it.first }
     }
 
     override suspend fun getFrequencyForWord(subtype: Subtype, word: String): Double {
-        return wordData.withLock { it.getOrDefault(word, 0) / 255.0 }
+        return wordData.withLock { it.getOrDefault(LatinWordEngine.normalize(word), 0) / 255.0 }
     }
 
     override suspend fun destroy() {
-        // Here we have the chance to de-allocate memory and finish our work. However this might never be called if
-        // the app process is killed (which will most likely always be the case).
+        wordData.withLock {
+            it.clear()
+            sortedWordsCache = null
+        }
+    }
+
+    private suspend fun sortedWords(): List<Pair<String, Int>> {
+        return wordData.withLock { wordData ->
+            sortedWordsCache ?: wordData.buildSortedWordsCache().also { sortedWordsCache = it }
+        }
+    }
+
+    private fun Map<String, Int>.buildSortedWordsCache(): List<Pair<String, Int>> {
+        return entries
+            .asSequence()
+            .filter { (word, _) ->
+                word.length in 2..32 && word.all { it.isLetter() || it == '\'' }
+            }
+            .sortedWith(
+                compareByDescending<Map.Entry<String, Int>> { it.value }
+                    .thenBy { it.key.length },
+            )
+            .map { it.key to it.value }
+            .toList()
+    }
+
+    private fun Subtype.supportsLatinDictionary(): Boolean {
+        return locales().any { it.language == "en" }
     }
 }

@@ -30,6 +30,15 @@ val DEFAULT_GREEN = Color(0xFF4CAF50)
 object ColorMappings {
 
     val colors = listOf(
+        Color(0xFF007AFF), // iOS SYSTEM BLUE
+        Color(0xFF34C759), // iOS SYSTEM GREEN
+        Color(0xFFFF9500), // iOS SYSTEM ORANGE
+        Color(0xFFFF3B30), // iOS SYSTEM RED
+        Color(0xFFFF2D55), // iOS SYSTEM PINK
+        Color(0xFFAF52DE), // iOS SYSTEM PURPLE
+        Color(0xFF5856D6), // iOS SYSTEM INDIGO
+        Color(0xFF30B0C7), // iOS SYSTEM TEAL
+        Color(0xFFFFCC00), // iOS SYSTEM YELLOW
         DEFAULT_GREEN, // GREEN 500
         Color(0xFFF44336), // RED 500
         Color(0xFFE91E63), // PINK 500

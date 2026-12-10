@@ -1,0 +1,74 @@
+[
+  [
+    { "code": 945, "label": "α" },
+    { "code": 946, "label": "β" },
+    { "code": 947, "label": "γ" },
+    { "code": 948, "label": "δ" },
+    { "code": 949, "label": "ε" },
+    { "code": 950, "label": "ζ" },
+    { "code": 951, "label": "η" },
+    { "code": 952, "label": "θ" },
+    { "code": 953, "label": "ι" },
+    { "code": 954, "label": "κ" }
+  ],
+  [
+    { "code": 955, "label": "λ" },
+    { "code": 956, "label": "μ" },
+    { "code": 957, "label": "ν" },
+    { "code": 958, "label": "ξ" },
+    { "code": 960, "label": "π" },
+    { "code": 961, "label": "ρ" },
+    { "code": 963, "label": "σ" },
+    { "code": 964, "label": "τ" },
+    { "code": 966, "label": "φ" },
+    { "code": 969, "label": "ω" }
+  ],
+  [
+    { "code": 913, "label": "Α" },
+    { "code": 914, "label": "Β" },
+    { "code": 915, "label": "Γ" },
+    { "code": 916, "label": "Δ" },
+    { "code": 931, "label": "Σ" },
+    { "code": 934, "label": "Φ" },
+    { "code": 936, "label": "Ψ" },
+    { "code": 937, "label": "Ω" },
+    { "code": 8734, "label": "∞" },
+    { "code": 8730, "label": "√" }
+  ],
+  [
+    { "code": 8721, "label": "∑" },
+    { "code": 8747, "label": "∫" },
+    { "code": 8710, "label": "∇" },
+    { "code": 8425, "label": "ℏ" },
+    { "code": 8706, "label": "∂" },
+    { "code": 177, "label": "±" },
+    { "code": 8776, "label": "≈" },
+    { "code": 8800, "label": "≠" },
+    { "code": 8804, "label": "≤" },
+    { "code": 8805, "label": "≥" }
+  ],
+  [
+    { "code": 8304, "label": "⁰" },
+    { "code": 185, "label": "¹" },
+    { "code": 178, "label": "²" },
+    { "code": 179, "label": "³" },
+    { "code": 8308, "label": "⁴" },
+    { "code": 8309, "label": "⁵" },
+    { "code": 8310, "label": "⁶" },
+    { "code": 8311, "label": "⁷" },
+    { "code": 8312, "label": "⁸" },
+    { "code": 8313, "label": "⁹" }
+  ],
+  [
+    { "code": 8320, "label": "₀" },
+    { "code": 8321, "label": "₁" },
+    { "code": 8322, "label": "₂" },
+    { "code": 8323, "label": "₃" },
+    { "code": 8324, "label": "₄" },
+    { "code": 8325, "label": "₅" },
+    { "code": 8326, "label": "₆" },
+    { "code": 8327, "label": "₇" },
+    { "code": 8328, "label": "₈" },
+    { "code": 8329, "label": "₉" }
+  ]
+]

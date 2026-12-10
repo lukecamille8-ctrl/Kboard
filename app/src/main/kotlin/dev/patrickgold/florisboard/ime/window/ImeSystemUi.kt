@@ -87,11 +87,9 @@ fun ImeSystemUi() {
     val backgroundImage = backgroundQuery.backgroundImage.uriOrNull()
 
     val hasBackgroundImage = backgroundImage != null
-    val useDarkIcons = if (backgroundImage == null) {
-        backgroundColor.luminance() >= 0.5
-    } else {
-        false
-    }
+    // Derive icon contrast from the themed background color. A background image may be a light
+    // gradient (as in the default light theme), so assuming every image is dark is not safe.
+    val useDarkIcons = backgroundColor.luminance() >= 0.5
 
     val view = LocalView.current
     val window = view.context.findWindow()!!
@@ -235,7 +233,6 @@ private fun RowScope.NavigationPill() {
 
     val backgroundQuery = rememberSnyggThemeQuery(FlorisImeUi.Window.elementName)
     val backgroundColor = backgroundQuery.background()
-    val backgroundImage = backgroundQuery.backgroundImage.uriOrNull()
 
     val attributes = remember(windowConfig.mode) {
         mapOf(
@@ -243,11 +240,7 @@ private fun RowScope.NavigationPill() {
         )
     }
 
-    val useDarkIcons = if (backgroundImage == null) {
-        backgroundColor.luminance() >= 0.5
-    } else {
-        false
-    }
+    val useDarkIcons = backgroundColor.luminance() >= 0.5
 
     val defaultScrimColor = if (useDarkIcons) {
         Color.Black

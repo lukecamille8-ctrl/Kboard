@@ -1,0 +1,38 @@
+[
+  [
+    { "code": 36, "label": "$" },
+    { "code": 8364, "label": "€" },
+    { "code": 163, "label": "£" },
+    { "code": 165, "label": "¥" },
+    { "code": 8377, "label": "₹" },
+    { "code": 8361, "label": "₩" },
+    { "code": 8381, "label": "₽" },
+    { "code": 8383, "label": "₿" },
+    { "code": 8372, "label": "₴" },
+    { "code": 162, "label": "¢" }
+  ],
+  [
+    { "code": 8362, "label": "₪" },
+    { "code": 8363, "label": "₫" },
+    { "code": 8358, "label": "₦" },
+    { "code": 8369, "label": "₱" },
+    { "code": 8370, "label": "₲" },
+    { "code": 8365, "label": "₭" },
+    { "code": 8366, "label": "₮" },
+    { "code": 8356, "label": "₠" },
+    { "code": 8359, "label": "₡" },
+    { "code": 8360, "label": "₣" }
+  ],
+  [
+    { "code": 225, "label": "á" }, { "code": 226, "label": "â" }, { "code": 224, "label": "à" }, { "code": 228, "label": "ä" }, { "code": 229, "label": "å" },
+    { "code": 227, "label": "ã" }, { "code": 230, "label": "æ" }, { "code": 231, "label": "ç" }, { "code": 233, "label": "é" }, { "code": 234, "label": "ê" }
+  ],
+  [
+    { "code": 232, "label": "è" }, { "code": 235, "label": "ë" }, { "code": 237, "label": "í" }, { "code": 238, "label": "î" }, { "code": 236, "label": "ì" },
+    { "code": 239, "label": "ï" }, { "code": 241, "label": "ñ" }, { "code": 243, "label": "ó" }, { "code": 244, "label": "ô" }, { "code": 242, "label": "ò" }
+  ],
+  [
+    { "code": 246, "label": "ö" }, { "code": 245, "label": "õ" }, { "code": 248, "label": "ø" }, { "code": 339, "label": "œ" }, { "code": 250, "label": "ú" },
+    { "code": 251, "label": "û" }, { "code": 249, "label": "ù" }, { "code": 252, "label": "ü" }, { "code": 253, "label": "ý" }, { "code": 255, "label": "ÿ" }
+  ]
+]

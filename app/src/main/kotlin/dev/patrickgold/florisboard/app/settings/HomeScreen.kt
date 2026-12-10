@@ -16,6 +16,10 @@
 
 package dev.patrickgold.florisboard.app.settings
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Assignment
 import androidx.compose.material.icons.filled.Gesture
@@ -27,10 +31,19 @@ import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Keyboard
 import androidx.compose.material.icons.outlined.Palette
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.ListItemShapes
+import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.LocalNavController
 import dev.patrickgold.florisboard.app.Routes
@@ -38,10 +51,51 @@ import dev.patrickgold.florisboard.app.components.ScrollableScreenColumn
 import dev.patrickgold.florisboard.app.components.SegmentedListColumn
 import dev.patrickgold.florisboard.app.components.FlorisScreenNg
 import dev.patrickgold.florisboard.lib.util.InputMethodUtils
-import dev.patrickgold.jetpref.datastore.ui.Preference
 import org.florisboard.lib.compose.FlorisErrorCard
 import org.florisboard.lib.compose.FlorisWarningCard
 import org.florisboard.lib.compose.stringRes
+
+private object IosIconColors {
+    val Blue = Color(0xFF007AFF)
+    val Green = Color(0xFF34C759)
+    val Orange = Color(0xFFFF9500)
+    val Red = Color(0xFFFF3B30)
+    val Purple = Color(0xFFAF52DE)
+    val Indigo = Color(0xFF5856D6)
+    val Teal = Color(0xFF30B0C7)
+    val Gray = Color(0xFF8E8E93)
+}
+
+@Composable
+private fun IosSettingsItem(
+    shapes: ListItemShapes,
+    icon: ImageVector,
+    iconColor: Color,
+    title: String,
+    onClick: () -> Unit,
+) {
+    SegmentedListItem(
+        onClick = onClick,
+        shapes = shapes,
+        verticalAlignment = Alignment.CenterVertically,
+        leadingContent = {
+            Box(
+                modifier = Modifier
+                    .size(29.dp)
+                    .background(iconColor, RoundedCornerShape(7.dp)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                    tint = Color.White,
+                )
+            }
+        },
+        content = { Text(title) },
+    )
+}
 
 @Composable
 fun HomeScreen() {
@@ -72,27 +126,31 @@ fun HomeScreen() {
 
             SegmentedListColumn {
                 val count = 4
-                Preference(
+                IosSettingsItem(
                     shapes = ListItemDefaults.segmentedShapes(0, count),
                     icon = Icons.Default.Language,
+                    iconColor = IosIconColors.Blue,
                     title = stringRes(R.string.settings__localization__title),
                     onClick = { navController.navigate(Routes.Settings.Localization) },
                 )
-                Preference(
+                IosSettingsItem(
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     icon = Icons.Outlined.Palette,
+                    iconColor = IosIconColors.Purple,
                     title = stringRes(R.string.settings__theme__title),
                     onClick = { navController.navigate(Routes.Settings.Theme) },
                 )
-                Preference(
+                IosSettingsItem(
                     shapes = ListItemDefaults.segmentedShapes(2, count),
                     icon = Icons.Outlined.Keyboard,
+                    iconColor = IosIconColors.Gray,
                     title = stringRes(R.string.settings__keyboard__title),
                     onClick = { navController.navigate(Routes.Settings.Keyboard) },
                 )
-                Preference(
+                IosSettingsItem(
                     shapes = ListItemDefaults.segmentedShapes(3, count),
                     icon = Icons.Default.SmartButton,
+                    iconColor = IosIconColors.Orange,
                     title = stringRes(R.string.settings__smartbar__title),
                     onClick = { navController.navigate(Routes.Settings.Smartbar) },
                 )
@@ -100,27 +158,31 @@ fun HomeScreen() {
 
             SegmentedListColumn {
                 val count = 4
-                Preference(
+                IosSettingsItem(
                     shapes = ListItemDefaults.segmentedShapes(0, count),
                     icon = Icons.Default.Spellcheck,
+                    iconColor = IosIconColors.Red,
                     title = stringRes(R.string.settings__typing__title),
                     onClick = { navController.navigate(Routes.Settings.Typing) },
                 )
-                Preference(
+                IosSettingsItem(
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     icon = Icons.Default.Gesture,
+                    iconColor = IosIconColors.Green,
                     title = stringRes(R.string.settings__gestures__title),
                     onClick = { navController.navigate(Routes.Settings.Gestures) },
                 )
-                Preference(
+                IosSettingsItem(
                     shapes = ListItemDefaults.segmentedShapes(2, count),
                     icon = Icons.AutoMirrored.Outlined.Assignment,
+                    iconColor = IosIconColors.Indigo,
                     title = stringRes(R.string.settings__clipboard__title),
                     onClick = { navController.navigate(Routes.Settings.Clipboard) },
                 )
-                Preference(
+                IosSettingsItem(
                     shapes = ListItemDefaults.segmentedShapes(3, count),
                     icon = Icons.Default.SentimentSatisfiedAlt,
+                    iconColor = IosIconColors.Teal,
                     title = stringRes(R.string.settings__media__title),
                     onClick = { navController.navigate(Routes.Settings.Media) },
                 )
@@ -128,15 +190,17 @@ fun HomeScreen() {
 
             SegmentedListColumn {
                 val count = 2
-                Preference(
+                IosSettingsItem(
                     shapes = ListItemDefaults.segmentedShapes(0, count),
                     icon = Icons.Outlined.Build,
+                    iconColor = IosIconColors.Gray,
                     title = stringRes(R.string.settings__other__title),
                     onClick = { navController.navigate(Routes.Settings.Other) },
                 )
-                Preference(
+                IosSettingsItem(
                     shapes = ListItemDefaults.segmentedShapes(1, count),
                     icon = Icons.Outlined.Info,
+                    iconColor = IosIconColors.Blue,
                     title = stringRes(R.string.about__title),
                     onClick = { navController.navigate(Routes.Settings.About) },
                 )

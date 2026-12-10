@@ -24,9 +24,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MediumFlexibleTopAppBar
 import androidx.compose.material3.Scaffold
@@ -82,13 +81,16 @@ fun FlorisScreenNg(
             FlorisAppBar(
                 title,
                 (@Composable {
-                    FilledTonalIconButton(
+                    IconButton(
                         onClick = navigationIconOnClick ?: { navController.popBackStack(); Unit },
-                        modifier = Modifier.padding(start = 8.dp, end = 4.dp),
-                        colors = IconButtonDefaults.filledTonalIconButtonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
-                        ),
-                        content = { Icon(navigationIcon, null) },
+                        modifier = Modifier.padding(start = 4.dp, end = 4.dp),
+                        content = {
+                            Icon(
+                                imageVector = navigationIcon,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        },
                     )
                 }).takeIf { navigationIconVisible },
                 actions,
@@ -175,10 +177,16 @@ private class FlorisScreenScopeImpl : FlorisScreenScope {
     private var fab: FlorisScreenFab = @Composable { }
     private var navigationIcon: FlorisScreenNavigationIcon = {
         val navController = LocalNavController.current
-        FilledTonalIconButton(
+        IconButton(
             onClick = { navController.popBackStack() },
-            modifier = Modifier.padding(start = 8.dp, end = 4.dp),
-            content = { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) },
+            modifier = Modifier.padding(start = 4.dp, end = 4.dp),
+            content = {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                )
+            },
         )
     }
 

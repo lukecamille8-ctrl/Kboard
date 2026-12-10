@@ -1,0 +1,5 @@
+- `[x]` 1. Implement Omni Select & Contextual Actions (`OmniSelectManager.kt`, `OmniSelectPanel.kt`)
+- `[x]` 2. Implement Omni Translate Engine (`OmniTranslateManager.kt`, `OmniTranslateView.kt`)
+- `[x]` 3. Implement Omni Clipboard & Vault Library (`OmniVaultManager.kt`)
+- `[x]` 4. Implement DOCX / Document Export (`DocxExporter.kt`)
+- `[x]` 5. Verify build and run verification tests (`app:assembleDebug`)
