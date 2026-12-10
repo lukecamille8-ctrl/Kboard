@@ -17,12 +17,17 @@
 package dev.patrickgold.florisboard.ime.media
 
 import android.annotation.SuppressLint
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.Tab
+import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,21 +37,35 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import dev.patrickgold.florisboard.R
 import dev.patrickgold.florisboard.app.FlorisPreferenceStore
 import dev.patrickgold.florisboard.ime.keyboard.FlorisImeSizing
 import dev.patrickgold.florisboard.ime.keyboard3.ImeActions
+import dev.patrickgold.florisboard.ime.keyboard3.interaction.InteractionKind
+import dev.patrickgold.florisboard.ime.keyboard3.interaction.LocalInteractionController
 import dev.patrickgold.florisboard.ime.keyboard3.ui.ImeKeyButton
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiData
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiPaletteView
 import dev.patrickgold.florisboard.ime.media.emoji.EmojiSearchLayout
+import dev.patrickgold.florisboard.ime.media.emoticon.EmoticonLayoutData
+import dev.patrickgold.florisboard.ime.media.emoticon.TextFacePalette
 import dev.patrickgold.florisboard.ime.theme.FlorisImeUi
 import dev.patrickgold.jetpref.datastore.model.collectAsState
+import org.florisboard.lib.compose.stringRes
 import org.florisboard.lib.snygg.ui.SnyggButton
 import org.florisboard.lib.snygg.ui.SnyggColumn
 import org.florisboard.lib.snygg.ui.SnyggIcon
 import org.florisboard.lib.snygg.ui.SnyggRow
 import org.florisboard.lib.snygg.ui.SnyggText
+
+private enum class MediaPanelTab(val labelRes: Int) {
+    EMOJIS(R.string.media__tab__emojis),
+    EMOTICONS(R.string.media__tab__emoticons),
+    KAOMOJI(R.string.media__tab__kaomoji),
+    ASCII_ART(R.string.media__tab__ascii_art),
+}
 
 @SuppressLint("MutableCollectionMutableState")
 @Composable
@@ -57,11 +76,28 @@ fun MediaInputLayout(
     val context = LocalContext.current
 
     var emojiLayoutDataMap by remember { mutableStateOf(EmojiData.Fallback) }
-    LaunchedEffect(Unit) {
+    var emoticonLayout by remember { mutableStateOf<EmoticonLayoutData?>(null) }
+    var kaomojiLayout by remember { mutableStateOf<EmoticonLayoutData?>(null) }
+    var asciiArtLayout by remember { mutableStateOf<EmoticonLayoutData?>(null) }
+    LaunchedEffect(context) {
         emojiLayoutDataMap = EmojiData.get(context, "ime/media/emoji/root.txt")
+        emoticonLayout = EmoticonLayoutData.fromJsonFile(
+            context,
+            "ime/media/emoticon/emoticons.json",
+        )
+        kaomojiLayout = EmoticonLayoutData.fromJsonFile(
+            context,
+            "ime/media/emoticon/kaomoji.json",
+        )
+        asciiArtLayout = EmoticonLayoutData.fromJsonFile(
+            context,
+            "ime/media/emoticon/ascii_art.json",
+        )
     }
 
     var isEmojiSearch by remember { mutableStateOf(false) }
+    var activeTab by remember { mutableStateOf(MediaPanelTab.EMOJIS) }
+    val interactionController = LocalInteractionController.current
     if (isEmojiSearch) {
         EmojiSearchLayout()
     } else {
@@ -71,10 +107,47 @@ fun MediaInputLayout(
                 .fillMaxWidth()
                 .height(FlorisImeSizing.imeUiHeight()),
         ) {
-            EmojiPaletteView(
-                modifier = Modifier.weight(1f),
-                fullEmojiMappings = emojiLayoutDataMap,
-            )
+            PrimaryTabRow(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(FlorisImeSizing.smartbarHeight),
+                selectedTabIndex = MediaPanelTab.entries.indexOf(activeTab),
+                containerColor = Color.Transparent,
+            ) {
+                MediaPanelTab.entries.forEach { tab ->
+                    Tab(
+                        selected = activeTab == tab,
+                        onClick = {
+                            interactionController.performFeedback(InteractionKind.KeyPress)
+                            activeTab = tab
+                        },
+                        text = {
+                            Text(
+                                text = stringRes(tab.labelRes),
+                                maxLines = 1,
+                            )
+                        },
+                    )
+                }
+            }
+            when (activeTab) {
+                MediaPanelTab.EMOJIS -> EmojiPaletteView(
+                    modifier = Modifier.weight(1f),
+                    fullEmojiMappings = emojiLayoutDataMap,
+                )
+                MediaPanelTab.EMOTICONS -> TextFacePaletteOrLoading(
+                    layoutData = emoticonLayout,
+                    modifier = Modifier.weight(1f),
+                )
+                MediaPanelTab.KAOMOJI -> TextFacePaletteOrLoading(
+                    layoutData = kaomojiLayout,
+                    modifier = Modifier.weight(1f),
+                )
+                MediaPanelTab.ASCII_ART -> TextFacePaletteOrLoading(
+                    layoutData = asciiArtLayout,
+                    modifier = Modifier.weight(1f),
+                )
+            }
             SnyggRow(
                 elementName = FlorisImeUi.MediaBottomRow.elementName,
                 modifier = Modifier
@@ -89,7 +162,7 @@ fun MediaInputLayout(
                 Spacer(modifier = Modifier.weight(1f))
                 // TODO no feature gate once emoji search PR is implemented!
                 val experimentalEmojiSearch by prefs.emoji.experimentalEmojiSearchEnabled.collectAsState()
-                if (experimentalEmojiSearch) {
+                if (experimentalEmojiSearch && activeTab == MediaPanelTab.EMOJIS) {
                     SnyggButton(
                         modifier = Modifier
                             .minimumInteractiveComponentSize()
@@ -111,6 +184,23 @@ fun MediaInputLayout(
                     modifier = Modifier.fillMaxHeight(),
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun TextFacePaletteOrLoading(
+    layoutData: EmoticonLayoutData?,
+    modifier: Modifier = Modifier,
+) {
+    if (layoutData != null) {
+        TextFacePalette(layoutData = layoutData, modifier = modifier)
+    } else {
+        Box(
+            modifier = modifier.fillMaxWidth(),
+            contentAlignment = Alignment.Center,
+        ) {
+            CircularProgressIndicator()
         }
     }
 }

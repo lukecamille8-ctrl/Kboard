@@ -83,13 +83,13 @@ fun InputFeedbackScreen() {
                     shapes = ListItemDefaults.segmentedShapes(5, count),
                     title = stringRes(R.string.pref__input_feedback__audio_feat_gesture_swipe__label),
                     summary = stringRes(R.string.pref__input_feedback__any_feat_gesture_swipe__summary),
-                    enabledIf = { prefs.inputFeedback.audioEnabled isEqualTo true },
+                    enabledIf = { false },
                 )
                 SwitchPreference(
                     prefs.inputFeedback.audioFeatGestureMovingSwipe,
                     shapes = ListItemDefaults.segmentedShapes(6, count),
                     title = stringRes(R.string.pref__input_feedback__audio_feat_gesture_moving_swipe__label),
-                    summary = stringRes(R.string.pref__input_feedback__audio_feat_gesture_moving_swipe__label),
+                    summary = stringRes(R.string.pref__input_feedback__any_feat_gesture_moving_swipe__summary),
                     enabledIf = { prefs.inputFeedback.audioEnabled isEqualTo true },
                 )
             }
@@ -129,13 +129,13 @@ fun InputFeedbackScreen() {
                     shapes = ListItemDefaults.segmentedShapes(4, count),
                     title = stringRes(R.string.pref__input_feedback__haptic_feat_gesture_swipe__label),
                     summary = stringRes(R.string.pref__input_feedback__any_feat_gesture_swipe__summary),
-                    enabledIf = { prefs.inputFeedback.hapticEnabled isEqualTo true },
+                    enabledIf = { false },
                 )
                 SwitchPreference(
                     prefs.inputFeedback.hapticFeatGestureMovingSwipe,
                     shapes = ListItemDefaults.segmentedShapes(5, count),
                     title = stringRes(R.string.pref__input_feedback__haptic_feat_gesture_moving_swipe__label),
-                    summary = stringRes(R.string.pref__input_feedback__audio_feat_gesture_moving_swipe__label),
+                    summary = stringRes(R.string.pref__input_feedback__any_feat_gesture_moving_swipe__summary),
                     enabledIf = { prefs.inputFeedback.hapticEnabled isEqualTo true },
                 )
             }

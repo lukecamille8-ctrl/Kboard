@@ -88,7 +88,7 @@ fun SmartbarScreen() {
                     prefs.smartbar.sharedActionsAutoExpandCollapse,
                     shapes = ListItemDefaults.segmentedShapes(2, count),
                     title = stringRes(R.string.pref__smartbar__shared_actions_auto_expand_collapse__label),
-                    summary = "[Since v0.4.1] Always enabled due to UX issues",
+                    summary = stringRes(R.string.pref__smartbar__shared_actions_auto_expand_collapse__summary_unavailable),
                     enabledIf = { false },
                     visibleIf = { prefs.smartbar.layout isEqualTo SmartbarLayout.SUGGESTIONS_ACTIONS_SHARED },
                 )

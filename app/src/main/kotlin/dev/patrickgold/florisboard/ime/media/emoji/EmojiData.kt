@@ -51,6 +51,14 @@ class EmojiData(
             }
         }
 
+        private fun String.unescapeCatalogEntities(): String {
+            return replace("&amp;", "&")
+                .replace("&lt;", "<")
+                .replace("&gt;", ">")
+                .replace("&quot;", "\"")
+                .replace("&apos;", "'")
+        }
+
         fun empty(): EmojiData {
             return EmojiData(newByCategory(), newBySkinTone())
         }
@@ -80,7 +88,7 @@ class EmojiData(
 
             context.assets.bufferedReader(path).useLines { lines ->
                 for (line in lines) {
-                    if (line.startsWith("#")) {
+                    if (line.startsWith("# ") || line == "#") {
                         // Comment line
                     } else if (line.startsWith("[")) {
                         commitEmojiEditorList()
@@ -93,13 +101,14 @@ class EmojiData(
                             commitEmojiEditorList()
                         }
                         // Assume it is a data line
-                        val data = line.split(";")
+                        val data = line.split(";", limit = 3)
                         if (data.size == 3) {
                             val base = emojiEditorList?.first()
                             val emoji = Emoji(
                                 value = data[0].trim(),
-                                name = base?.name ?: data[1].trim(),
-                                keywords = data[2].split("|").map { it.trim() },
+                                name = base?.name ?: data[1].trim().unescapeCatalogEntities(),
+                                keywords = data[2].split("|")
+                                    .map { it.trim().unescapeCatalogEntities() },
                             )
                             if (emojiEditorList != null) {
                                 emojiEditorList!!.add(emoji)
@@ -170,7 +179,7 @@ class EmojiData(
             "${language}.txt".takeIf { emojiAssets.contains(it) }?.let {
                 return makePath(it)
             }
-            return null
+            return makePath("root.txt")
         }
     }
 }

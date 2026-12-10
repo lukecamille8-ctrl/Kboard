@@ -27,6 +27,49 @@
       { "icon":  "(TT)", "meaning": ["crying"] },
       { "icon":   "=_=", "meaning": ["tired"] },
       { "icon": "(+_+)", "meaning": ["amazed"] }
+    ], [
+      { "icon":    ":)", "meaning": ["happy", "smile"] },
+      { "icon":    ":D", "meaning": ["laughing", "big grin"] },
+      { "icon":    ":(", "meaning": ["sad", "frown"] },
+      { "icon":    ";)", "meaning": ["wink"] },
+      { "icon":    ":P", "meaning": ["cheeky", "tongue sticking out"] },
+      { "icon":    ":|", "meaning": ["neutral", "straight face"] },
+      { "icon":    ":/", "meaning": ["skeptical", "unsure"] }
+    ], [
+      { "icon":   ":\\", "meaning": ["skeptical", "annoyed"] },
+      { "icon":    "XD", "meaning": ["laughing", "amused"] },
+      { "icon":    "xD", "meaning": ["laughing", "amused"] },
+      { "icon":    "D:", "meaning": ["shocked", "worried"] },
+      { "icon":   ">:(", "meaning": ["angry"] },
+      { "icon":   ">:)", "meaning": ["mischievous"] },
+      { "icon":   ">:D", "meaning": ["triumphant", "laughing"] }
+    ], [
+      { "icon":  "0:-)", "meaning": ["angel", "innocent"] },
+      { "icon":   "O:)", "meaning": ["angel", "innocent"] },
+      { "icon": ":'-(", "meaning": ["crying"] },
+      { "icon":   "T_T", "meaning": ["crying", "sad"] },
+      { "icon":   "T.T", "meaning": ["crying", "sad"] },
+      { "icon":   ";_;", "meaning": ["crying", "sad"] },
+      { "icon":   "o_O", "meaning": ["confused", "surprised"] }
+    ], [
+      { "icon":   "O_O", "meaning": ["surprised", "shocked"] },
+      { "icon":   "-_-", "meaning": ["annoyed", "unimpressed"] },
+      { "icon":   ">_<", "meaning": ["frustrated", "pained"] },
+      { "icon":    ":3", "meaning": ["playful", "cat"] },
+      { "icon":    "<3", "meaning": ["heart", "love"] },
+      { "icon":   ":-3", "meaning": ["playful", "cat"] },
+      { "icon":   "^.^", "meaning": ["happy", "cute"] }
+    ], [
+      { "icon":   ";D", "meaning": ["wink", "laughing"] },
+      { "icon":  ":')", "meaning": ["happy", "touched"] },
+      { "icon":   ":S", "meaning": ["confused", "uneasy"] },
+      { "icon":   ":X", "meaning": ["silent", "secret"] },
+      { "icon":   "=)", "meaning": ["happy", "smile"] },
+      { "icon":   "=D", "meaning": ["laughing", "big grin"] },
+      { "icon":   "=(", "meaning": ["sad", "frown"] }
+    ], [
+      { "icon":  ":'D", "meaning": ["tears of joy"] },
+      { "icon":   "(:", "meaning": ["happy", "smile"] }
     ]
   ]
 }

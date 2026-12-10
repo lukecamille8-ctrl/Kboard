@@ -16,7 +16,10 @@
 
 package dev.patrickgold.florisboard.ime.media.emoticon
 
+import android.content.Context
+import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 typealias EmoticonLayoutDataArrangement = List<List<EmoticonKeyData>>
 
@@ -28,10 +31,14 @@ data class EmoticonLayoutData(
     var arrangement: EmoticonLayoutDataArrangement = listOf()
 ) {
     companion object {
-        fun fromJsonFile(path: String): EmoticonLayoutData? {
-            return null /*AssetManager.defaultOrNull()
-                ?.loadJsonAsset<EmoticonLayoutData>(FlorisRef.assets(path))
-                ?.getOrNull()*/
+        fun fromJson(json: String): EmoticonLayoutData {
+            return Json.decodeFromString(json)
+        }
+
+        fun fromJsonFile(context: Context, path: String): EmoticonLayoutData {
+            return context.assets.open(path).bufferedReader().use { reader ->
+                fromJson(reader.readText())
+            }
         }
     }
 }

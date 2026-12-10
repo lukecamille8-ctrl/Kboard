@@ -1,0 +1,38 @@
+{
+  "type": "ascii_art",
+  "name": "ascii art",
+  "direction": "ltr",
+  "arrangement": [
+    [
+      { "icon": "  +------+\n  | HELLO|\n  +------+", "meaning": ["hello", "greeting", "box"] },
+      { "icon": " /\\_/\\\n( o.o )\n > ^ <", "meaning": ["cat", "animal"] },
+      { "icon": "  o\n /|\\\n / \\", "meaning": ["person", "stick figure"] },
+      { "icon": "  /\\\n /  \\\n/____\\", "meaning": ["mountain", "peak"] },
+      { "icon": "   |\\\n   | \\\n   |  \\\n   |___\\", "meaning": ["stairs", "steps"] }
+    ], [
+      { "icon": "  .-.\n (   )\n  `-'", "meaning": ["flower", "plant"] },
+      { "icon": "<=====>", "meaning": ["arrow", "direction"] },
+      { "icon": "[=====>----", "meaning": ["arrow", "direction"] },
+      { "icon": "  __\n /  \\\n| () |\n \\__/", "meaning": ["house", "home"] },
+      { "icon": "><(((('>", "meaning": ["fish", "animal"] }
+    ], [
+      { "icon": "  ___\n / _ \\\n| (_) |\n \\___/", "meaning": ["face", "smile"] },
+      { "icon": "  __\n /__\\\n|    |\n|____|", "meaning": ["house", "home"] },
+      { "icon": "  /\\\n /  \\\n/____\\\n  ||", "meaning": ["tent", "camping"] },
+      { "icon": "  .--.\n /    \\\n|      |\n \\____/", "meaning": ["box", "package"] },
+      { "icon": "  __\n / /\\ \\\n/ ____ \\\n\\/    \\/", "meaning": ["heart", "love"] }
+    ], [
+      { "icon": "+------------+\n|  KBOARD    |\n+------------+", "meaning": ["keyboard", "box"] },
+      { "icon": "  ______\n / ____ \\\n/ /    \\ \\\n| |    | |\n| |____| |\n \\______/", "meaning": ["computer", "screen"] },
+      { "icon": "  __\n /  \\\n| () |\n|    |\n \\__/", "meaning": ["robot", "machine"] },
+      { "icon": "  __\n /  \\\n|    |\n|____|", "meaning": ["door", "house"] },
+      { "icon": "  /\\\n /  \\\n/____\\\n|    |\n|____|", "meaning": ["building", "house"] }
+    ], [
+      { "icon": "  ___\n /___\\\n |   |\n |___|", "meaning": ["present", "gift"] },
+      { "icon": "  __\n /  \\\n|    |\n|____|\n  ||", "meaning": ["mailbox", "letter"] },
+      { "icon": "  __\n /  \\\n|    |\n|____|\n  \\/", "meaning": ["cup", "drink"] },
+      { "icon": "  .-.\n /   \\\n|     |\n \\   /\n  `-'", "meaning": ["balloon", "party"] },
+      { "icon": "  __\n /  \\\n|    |\n|____|\n \\__/", "meaning": ["bag", "container"] }
+    ]
+  ]
+}

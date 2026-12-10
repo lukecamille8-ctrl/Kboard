@@ -1,0 +1,119 @@
+{
+  "type": "kaomoji",
+  "name": "kaomoji",
+  "direction": "ltr",
+  "arrangement": [
+    [
+      { "icon": "(^_^)", "meaning": ["happy", "smile"] },
+      { "icon": "(＾▽＾)", "meaning": ["happy", "joy"] },
+      { "icon": "(≧▽≦)", "meaning": ["excited", "laughing"] },
+      { "icon": "(≧◡≦)", "meaning": ["happy", "smile"] },
+      { "icon": "(＾ω＾)", "meaning": ["happy", "cute"] },
+      { "icon": "(｡◕‿◕｡)", "meaning": ["happy", "friendly"] },
+      { "icon": "(⌒‿⌒)", "meaning": ["happy", "smiling"] }
+    ], [
+      { "icon": "(￣▽￣)", "meaning": ["happy", "relaxed"] },
+      { "icon": "(o^▽^o)", "meaning": ["happy", "excited"] },
+      { "icon": "ヽ(・∀・)ﾉ", "meaning": ["hello", "cheerful"] },
+      { "icon": "( ´ ▽ ` )", "meaning": ["happy", "smile"] },
+      { "icon": "(´｡• ᵕ •｡`)", "meaning": ["cute", "happy"] },
+      { "icon": "(ᵔ◡ᵔ)", "meaning": ["happy", "smile"] },
+      { "icon": "(•̀ᴗ•́)و", "meaning": ["determined", "you can do it"] }
+    ], [
+      { "icon": "٩(◕‿◕｡)۶", "meaning": ["cheering", "happy"] },
+      { "icon": "(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧", "meaning": ["celebration", "sparkles"] },
+      { "icon": "٩(｡•́‿•̀｡)۶", "meaning": ["cheering", "encouragement"] },
+      { "icon": "(๑˃ᴗ˂)ﻭ", "meaning": ["excited", "happy"] },
+      { "icon": "(✯◡✯)", "meaning": ["starry eyed", "excited"] },
+      { "icon": "(*^ω^)", "meaning": ["happy", "cute"] },
+      { "icon": "(*≧ω≦)", "meaning": ["excited", "laughing"] }
+    ], [
+      { "icon": "ヽ(o^ ^o)ﾉ", "meaning": ["cheering", "happy"] },
+      { "icon": "＼(＾▽＾)／", "meaning": ["celebration", "happy"] },
+      { "icon": "ヾ(＠⌒ー⌒＠)ノ", "meaning": ["hello", "wave"] },
+      { "icon": "(´• ω •`)", "meaning": ["cute", "shy"] },
+      { "icon": "☆*:.｡.o(≧▽≦)o.｡.:*☆", "meaning": ["celebration", "stars"] },
+      { "icon": "(^人^)", "meaning": ["please", "thanks"] },
+      { "icon": "(ﾉ´ヮ`)ﾉ*: ･ﾟ", "meaning": ["happy", "celebration"] }
+    ], [
+      { "icon": "(T_T)", "meaning": ["crying", "sad"] },
+      { "icon": "(;_;)", "meaning": ["crying", "sad"] },
+      { "icon": "(ಥ_ಥ)", "meaning": ["crying", "tears"] },
+      { "icon": "(╥﹏╥)", "meaning": ["crying", "sad"] },
+      { "icon": "(；ω；)", "meaning": ["crying", "sad"] },
+      { "icon": "(｡•́︿•̀｡)", "meaning": ["sad", "disappointed"] },
+      { "icon": "｡ﾟ(ﾟ´Д｀ﾟ)ﾟ｡", "meaning": ["crying", "sobbing"] }
+    ], [
+      { "icon": "(ノ_<。)", "meaning": ["crying", "sad"] },
+      { "icon": "(つ﹏⊂)", "meaning": ["crying", "hiding"] },
+      { "icon": "(ToT)", "meaning": ["crying", "sad"] },
+      { "icon": "(TдT)", "meaning": ["crying", "upset"] },
+      { "icon": "(っ- ‸ - ς)", "meaning": ["sad", "sleepy"] },
+      { "icon": "(╯︵╰,)", "meaning": ["sad", "upset"] },
+      { "icon": "(´；д；`)", "meaning": ["crying", "sad"] }
+    ], [
+      { "icon": "(ノ_<、)", "meaning": ["crying", "sad"] },
+      { "icon": "｡･ﾟﾟ･(>д<)･ﾟﾟ･｡", "meaning": ["crying", "upset"] },
+      { "icon": "（；へ：）", "meaning": ["crying", "sad"] },
+      { "icon": "(｡╯︵╰｡)", "meaning": ["sad", "disappointed"] },
+      { "icon": "(T﹏T)", "meaning": ["crying", "sad"] },
+      { "icon": "(´；ω；`)", "meaning": ["crying", "sad"] }
+    ], [
+      { "icon": "(｀Д´)", "meaning": ["angry", "shouting"] },
+      { "icon": "(╬ಠ益ಠ)", "meaning": ["angry", "furious"] },
+      { "icon": "(ಠ_ಠ)", "meaning": ["disapproval", "unimpressed"] },
+      { "icon": "(ノಠ益ಠ)ノ彡┻━┻", "meaning": ["angry", "table flip"] },
+      { "icon": "(ง'̀-'́)ง", "meaning": ["fighting", "determined"] },
+      { "icon": "(≖_≖)", "meaning": ["annoyed", "skeptical"] },
+      { "icon": "(¬_¬)", "meaning": ["annoyed", "unimpressed"] }
+    ], [
+      { "icon": "(＃`Д´)", "meaning": ["angry", "shouting"] },
+      { "icon": "(╯°□°）╯︵ ┻━┻", "meaning": ["angry", "table flip"] },
+      { "icon": "(ノ｀m´)ノ ~┻━┻", "meaning": ["angry", "table flip"] },
+      { "icon": "( •̀⤙•́ )", "meaning": ["pouting", "angry"] },
+      { "icon": "(눈_눈)", "meaning": ["annoyed", "side eye"] },
+      { "icon": "(ಠ⌣ಠ)", "meaning": ["smug", "satisfied"] },
+      { "icon": "(ಠ‿ಠ)", "meaning": ["mischievous", "smug"] }
+    ], [
+      { "icon": "(♡˙︶˙♡)", "meaning": ["love", "happy"] },
+      { "icon": "(｡♥‿♥｡)", "meaning": ["love", "heart eyes"] },
+      { "icon": "(´♡‿♡`)", "meaning": ["love", "heart eyes"] },
+      { "icon": "(ღ˘⌣˘ღ)", "meaning": ["love", "content"] },
+      { "icon": "(づ￣ ³￣)づ", "meaning": ["hug", "kiss"] },
+      { "icon": "(っ˘з(˘⌣˘ )", "meaning": ["kiss", "love"] },
+      { "icon": "♡(˃͈ દ ˂͈ ༶ )", "meaning": ["love", "heart"] }
+    ], [
+      { "icon": "(ﾉ´ з `)ノ", "meaning": ["kiss", "love"] },
+      { "icon": "( ˘ ³˘)♥", "meaning": ["kiss", "love"] },
+      { "icon": "╰(*´︶`*)╯♡", "meaning": ["hug", "love"] },
+      { "icon": "(♡°▽°♡)", "meaning": ["love", "happy"] },
+      { "icon": "(´ε｀ )♡", "meaning": ["kiss", "love"] },
+      { "icon": "(*♡∀♡)", "meaning": ["love", "heart eyes"] },
+      { "icon": "(♥ω♥*)", "meaning": ["love", "heart eyes"] }
+    ], [
+      { "icon": "¯\\_(ツ)_/¯", "meaning": ["shrug", "unsure"] },
+      { "icon": "┐(￣ヘ￣)┌", "meaning": ["shrug", "indifferent"] },
+      { "icon": "ᕕ( ᐛ )ᕗ", "meaning": ["dancing", "walking"] },
+      { "icon": "ᕦ(ò_óˇ)ᕤ", "meaning": ["strong", "determined"] },
+      { "icon": "ヽ(•‿•)ノ", "meaning": ["celebration", "happy"] },
+      { "icon": "(〜￣▽￣)〜", "meaning": ["dancing", "happy"] },
+      { "icon": "〜(￣▽￣〜)", "meaning": ["dancing", "happy"] }
+    ], [
+      { "icon": "(⊙_⊙)", "meaning": ["surprised", "shocked"] },
+      { "icon": "(°ロ°) !", "meaning": ["surprised", "shocked"] },
+      { "icon": "(ﾟДﾟ;)", "meaning": ["surprised", "alarmed"] },
+      { "icon": "(・o・)", "meaning": ["surprised"] },
+      { "icon": "(゜ロ゜)", "meaning": ["surprised", "shocked"] },
+      { "icon": "(°д°)", "meaning": ["surprised", "shocked"] },
+      { "icon": "(⊙o⊙)", "meaning": ["surprised"] }
+    ], [
+      { "icon": "Σ(°△°|||)︴", "meaning": ["surprised", "shocked"] },
+      { "icon": "(・_・ヾ", "meaning": ["confused", "unsure"] },
+      { "icon": "(￣ω￣)", "meaning": ["relaxed", "content"] },
+      { "icon": "(´-ω-`)", "meaning": ["sleepy", "tired"] },
+      { "icon": "(－_－)zzZ", "meaning": ["sleeping", "tired"] },
+      { "icon": "(-_-)zzz", "meaning": ["sleeping", "tired"] },
+      { "icon": "(￣ー￣)", "meaning": ["smug", "satisfied"] }
+    ]
+  ]
+}

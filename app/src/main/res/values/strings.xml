@@ -13,6 +13,7 @@
     <string name="media__tab__emojis" comment="Tab description for emojis in the media UI">Emojis</string>
     <string name="media__tab__emoticons" comment="Tab description for emoticons in the media UI">Emoticons</string>
     <string name="media__tab__kaomoji" comment="Tab description for kaomoji in the media UI">Kaomoji</string>
+    <string name="media__tab__ascii_art" comment="Tab description for ASCII art in the media UI">ASCII art</string>
     <string name="prefs__media__emoji_preferred_skin_tone">Preferred emoji skin tone</string>
     <string name="prefs__media__emoji_preferred_hair_style">Preferred emoji hair style</string>
     <string name="prefs__media__emoji_history__title" comment="Preference group title">Emoji history</string>
@@ -424,7 +425,7 @@
     <string name="pref__input_feedback__any_feat_key_press__summary" comment="Preference summary">e.g. keys, buttons, emoji tabs</string>
     <string name="pref__input_feedback__any_feat_key_long_press__summary" comment="Preference summary">e.g. popup menu</string>
     <string name="pref__input_feedback__any_feat_key_repeated_action__summary" comment="Preference summary">e.g. delete key</string>
-    <string name="pref__input_feedback__any_feat_gesture_swipe__summary" comment="Preference summary">not implemented</string>
+    <string name="pref__input_feedback__any_feat_gesture_swipe__summary" comment="Preference summary">Not available yet</string>
     <string name="pref__input_feedback__any_feat_gesture_moving_swipe__summary" comment="Preference summary">e.g. cursor control swipe</string>
 
     <string name="settings__keyboard__title" comment="Title of Keyboard preferences screen">Keyboard</string>
@@ -452,6 +453,9 @@
     <string name="pref__keyboard__multi_tap_key_hint_enabled__summary" comment="Preference summary">Highlight pending output while multi tap gesture is active</string>
     <string name="pref__keyboard__multi_tap_timeout__label" comment="Preference title">Multi tap timeout</string>
     <string name="pref__keyboard__group_flicks__label" comment="Preference group title">Flicks</string>
+    <string name="pref__keyboard__flick_key_hint_enabled__label" comment="Preference title">Show flick hints</string>
+    <string name="pref__keyboard__flick_key_hint_enabled__summary" comment="Preference summary">Show alternate actions available by flicking from a key</string>
+    <string name="pref__keyboard__flick_key_hint_placement__label" comment="Preference title">Flick hint placement</string>
 
     <string name="settings__fn_key__title" comment="Title of Fn key screen">Fn key and actions</string>
     <string name="settings__fn_key__summary" comment="Summary of Fn key screen (shown in Keyboard screen)">Configure Fn key and its associated actions</string>
@@ -473,10 +477,12 @@
     <string name="pref__smartbar__flip_toggles__summary" comment="Preference summary">Flips action row toggles</string>
     <string name="pref__smartbar__shared_actions_auto_expand_collapse__label" comment="Preference title">Auto-expand/collapse</string>
     <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary" comment="Preference summary">Auto-expands/collapses the shared action row based on current state</string>
+    <string name="pref__smartbar__shared_actions_auto_expand_collapse__summary_unavailable" comment="Preference summary">Always enabled; this setting is no longer configurable</string>
     <string name="pref__smartbar__extended_actions_placement__label" comment="Preference title">Action row placement</string>
 
     <!-- Typing strings -->
     <string name="settings__typing__title" comment="Title of Typing screen">Typing</string>
+    <string name="settings__typing__suggestions_unavailable">Word suggestions and spell checking are not currently available. System autofill suggestions may still appear.</string>
 
     <string name="pref__typing_caps_group__title" comment="Title of Typing > Caps group">Capitalization</string>
     <string name="pref__correction__auto_capitalization__label" comment="Preference title">Auto-capitalization</string>
@@ -499,6 +505,8 @@
     <string name="pref__correction__auto_space_punctuation__summary" comment="Preference summary">Automatically insert a space after a punctuation</string>
     <string name="pref__correction__double_space_period__label" comment="Preference title">Double-space period</string>
     <string name="pref__correction__double_space_period__summary" comment="Preference summary">Tapping twice on spacebar inserts a period followed by a space</string>
+    <string name="pref__correction__auto_space_punctuation__experimental_summary">Automatic spacing after punctuation is experimental and may behave unexpectedly. Feedback helps improve it.</string>
+    <string name="pref__correction__auto_space_punctuation__feedback_link">Send feedback on GitHub</string>
     <string name="pref__spelling__title" comment="Preference group title">Spelling</string>
     <string name="pref__spelling__active_spellchecker__summary_disabled">Disabled system-wide. No red lines will appear in text fields for incorrect words. Tap to change.</string>
     <string name="pref__spelling__active_spellchecker__summary_none">No inline text spell checker service set. Tap to change.</string>
@@ -540,6 +548,7 @@
     <string name="settings__udm__dialog__locale_error_invalid" comment="Error label for the language code in the user dictionary add/edit dialog">This language code does not conform to the expected syntax. The code must either be a language only (like en), a language and country (like en_US) or a language, country, and script (like en_US-script).</string>
 
     <string name="settings__gestures__title" comment="Title of Gestures screen">Gestures and glide typing</string>
+    <string name="settings__gestures__glide_typing_unavailable">Glide typing is not currently available. Swipe gestures below can still be configured.</string>
     <string name="pref__glide__title" comment="Preference group title">Glide typing</string>
     <string name="pref__glide__enabled__label" comment="Preference title">Enable glide typing</string>
     <string name="pref__glide__enabled__summary" comment="Preference summary">Type in a word by sliding your finger through its letters</string>
